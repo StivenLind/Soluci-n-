@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Tabla de Estudiantes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h2 style="text-align:center; margin-top:30px;">
+        Tabla de Estudiantes
+    </h2>
+
+    <div id="mensaje" style="text-align:center;"></div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Curso</th>
+                <th>Nota</th>
+            </tr>
+        </thead>
+        <tbody id="contenido"></tbody>
+    </table>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="/">Cerrar sesión</a>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const mensaje = params.get("mensaje");
+
+        if (mensaje === "correcto") {
+            document.getElementById("mensaje").innerHTML =
+                "<p style='color:green;'>Login exitoso</p>";
+        }
+
+        // Cargar datos desde backend
+        fetch('/tabla-datos')
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("contenido").innerHTML = data;
+            });
+    </script>
+
+</body>
+
+</html>
